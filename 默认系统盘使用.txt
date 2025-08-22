@@ -1,0 +1,51 @@
+
+默认系统盘配置表：
+
+	主机名: focus
+	用户: user
+	密码: user
+
+	默认Wifi: debug
+	密码: Focus_Debug
+	Band: 2.4G
+	加密: WPA2
+
+1). 用其他手机或电脑开启热点，配置成默认的wifi密码,确保开启
+
+
+2). 建立ssh连接:
+
+   1.将pi5接入电源开机
+
+   2.查询pi5的ip地址，查询方法有：
+     (1)连接显示器、键盘，使用终端命令 ifconfig 查询
+     (2)没有显示器的情况：请电脑连接与pi5相同的wifi，使用网络扫描软件(例如 LanScan)扫描pi5的ip地址
+     (3)登陆路由器管理，查看ip
+
+
+   3.请将电脑连接与pi5相同的wifi
+
+
+   4.终端输入: ssh 用户名@树莓派地址
+     之后输入密码开启ssh
+
+
+3). 更改wifi：
+
+   1.终端输入 sudo raspi-config
+   2.进入System Options 中 Wireless LAN
+   3.先后输入wifi的SSID和密码
+
+
+4). 运行程序
+
+   运行focus/focus_need_ip 或 focus_AutoIP_notgood 文件夹中的 main.py文件
+
+   推荐使用focus_need_ip, 但需要做以下配置：
+   
+   终端在focus_need_ip文件夹内打开，输入: nano config.txt
+     
+   ipv4=后改成树莓派的ip
+   ctrl+o 保存 enter确认
+   ctrl+x 退出
+

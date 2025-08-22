@@ -1,0 +1,51 @@
+
+1). 请使用文件夹中的pi5系统文件制作系统盘,系统配置请按需设置，但请一定要设置wifi并开启ssh，保证pi5开机后会连接到wifi并可以通过ssh配置 (2024-11-19-raspios-bookworm-arm64-lite)
+
+2). 配置系统
+
+   1.请先查询pi5的ip地址，查询方法有：
+     (1)连接显示器、键盘，使用终端命令 ifconfig 查询
+     (2)没有显示器的情况：请电脑连接与pi5相同的wifi，使用网络扫描软件(例如 LanScan)扫描pi5的ip地址
+     (3)登陆路由器管理，查看ip
+
+
+   2.请将电脑连接与pi5相同的wifi
+
+
+   3.终端1输入: ssh 用户名@树莓派地址
+     之后输入密码开启ssh
+
+
+   4.终端2（新终端）输入，用于拷贝文件：scp -r ‘文件夹RawCode/Senser/对应树莓派文件夹的绝对路径’ 用户名@树莓派地址:~/
+		             例如：scp -r /Users/lihaobo/Desktop/focus/pi5/ user@192.168.125.19:~/
+
+
+   5.确定spi接口已经打开：
+     在终端中输入 sudo raspi-config，在 Interface Options中可以找到 SPI，打开 SPI
+
+
+   6.终端1: Python3 main.py
+     根据报错安装包：sudo apt install python3-xyz 其中xyz为包名
+
+     一般情况下需要的包有：
+       opencv
+       zmq
+       libcamera
+       picamera2
+
+
+   7.根据树莓派ip更改预设 (使用Focus_need_ip需要更改配置，推荐使用)
+     终端1输入: nano config.txt
+     ipv4=后改成树莓派的ip
+     ctrl+o 保存 enter确认
+     ctrl+x 退出
+
+
+   8.最后运行python3 main.py测试
+
+
+3). 运行程序
+   运行main.py文件
+   
+
+注意: 如果运行无报错，网络全部正常，但依然无法使用，请检查spi是否开启

@@ -1,0 +1,7 @@
+server_host=192.168.125.17
+server_post_port=8888
+server_port_range=[8889, 9010]
+directory =./Backend/Data
+sensor_host=192.168.125.19
+sensor_post_port=5555
+sensor_port_range=[5556, 5560]
